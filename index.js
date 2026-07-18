@@ -71,3 +71,47 @@ app.post('/tasks', (req, res) => {
     // 6. Return the "receipt" with a 201 Created status
     res.status(201).json(newTask);
 });
+
+// Stage 4: PUT (Update) an existing task
+app.put('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+    const taskIndex = tasks.findIndex(t => t.id === taskId);
+
+    // 1. Check if the task exists
+    if (taskIndex === -1) {
+        return res.status(404).json({ "error": `Task ${taskId} not found` });
+    }
+
+    // 2. Validate the request body (Ensure they didn't send an empty package)
+    if (!req.body || Object.keys(req.body).length === 0) {
+        return res.status(400).json({ "error": "Request body cannot be empty" });
+    }
+
+    // 3. Update the fields if they were provided
+    if (req.body.title !== undefined) {
+        tasks[taskIndex].title = req.body.title;
+    }
+    if (req.body.done !== undefined) {
+        tasks[taskIndex].done = req.body.done;
+    }
+
+    // 4. Return the updated task
+    res.json(tasks[taskIndex]);
+});
+
+// Stage 4: DELETE a task
+app.delete('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+    const taskIndex = tasks.findIndex(t => t.id === taskId);
+
+    // 1. Check if the task exists
+    if (taskIndex === -1) {
+        return res.status(404).json({ "error": `Task ${taskId} not found` });
+    }
+
+    // 2. Remove the task from the array using splice
+    tasks.splice(taskIndex, 1);
+
+    // 3. Return a 204 No Content status (Success, but nothing to send back)
+    res.status(204).send();
+});
