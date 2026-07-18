@@ -2,9 +2,14 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
-// Stage 0: Hello message
+// Update the root route to return JSON
 app.get('/', (req, res) => {
-    res.send('Hello, server!');
+    res.json({ "name": "Task API", "version": "1.0", "endpoints": ["/tasks"] });
+});
+
+// Add the health check endpoint
+app.get('/health', (req, res) => {
+    res.json({ "status": "ok" });
 });
 
 app.listen(port, () => {
