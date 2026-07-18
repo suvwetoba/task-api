@@ -1,7 +1,14 @@
 const express = require('express');
+//Import the swagger tools and your JSON file
+const swaggerUi = require('swagger-ui-express');
+const openApiDocument = require('./openapi.json');
+
 const app = express();
 app.use(express.json()); // This allows Express to read JSON request bodies
 const port = 3000;
+
+// Tells Express to serve the Swagger UI at the /docs route
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument));
 
 // Stage 2: Our in-memory "database"
 let tasks = [
