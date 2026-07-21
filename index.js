@@ -122,3 +122,24 @@ app.delete('/tasks/:id', (req, res) => {
     // 3. Return a 204 No Content status (Success, but nothing to send back)
     res.status(204).send();
 });
+
+// Stage 7 (Stretch): GET all tasks with Pagination
+app.get('/tasks', (req, res) => {
+    // 1. Extract query parameters, providing safe defaults if the client forgets them
+    // If no limit is provided, we default to 5. If no offset, we start at 0.
+    const limit = parseInt(req.query.limit) || 5; 
+    const offset = parseInt(req.query.offset) || 0;
+
+    // 2. Apply the control: Slice the array to return only the requested chunk
+    const paginatedTasks = tasks.slice(offset, offset + limit);
+
+    // 3. Return the data payload wrapped in helpful metadata
+    res.json({
+        metadata: {
+            total: tasks.length,
+            limit: limit,
+            offset: offset
+        },
+        data: paginatedTasks
+    });
+});

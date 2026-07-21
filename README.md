@@ -47,4 +47,10 @@ Keep-Alive: timeout=5
 ## Swagger UI Documentation
 Interactive documentation is available at `/docs` when the server is running.
 
+## Stretch Goal: Pagination
+The `GET /tasks` endpoint has been upgraded to support pagination using `limit` and `offset` query parameters. 
+
+**Why is this necessary?** 
+In a production environment, an API must never return "everything" at once. If a database contains millions of records, attempting to fetch and transmit all of them in a single request would exhaust the server's memory, throttle network bandwidth, and likely cause the application to crash. Pagination is a critical technical control that prevents resource exhaustion and ensures system availability.
+
 ![Swagger UI Screenshot](./swagger.png)
